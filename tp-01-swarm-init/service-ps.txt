@@ -1,0 +1,7 @@
+/ # docker service ps web
+ID             NAME        IMAGE          NODE      DESIRED STATE   CURRENT STATE                     ERROR     PORTS
+qz46clp27kum   web.1       nginx:latest   node1     Running         Starting less than a second ago
+p5vlt7s1bz5i    \_ web.1   nginx:latest   node3     Shutdown        Running 2 minutes ago
+f23ati6rg9hd   web.2       nginx:latest   node1     Running         Running 2 minutes ago
+qgzrugzxhgpu   web.3       nginx:latest   node2     Running         Running 3 minutes ago
+zdem9rsbjdcm   web.4       nginx:latest   node2     Running         Running 2 minutes ago

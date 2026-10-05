@@ -1,0 +1,5 @@
+/ # docker node ls
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+uxlsfpw44gy1yzx9vf5qgqdvh *   node1      Ready     Active         Leader           29.8.2
+xvgjwmf5o9xk73d3c2gyjgecw     node2      Ready     Active                          29.8.2
+oz6lin6o0pwyejziaveia9ov7     node3      Down      Active                          29.8.2
