@@ -56,3 +56,25 @@ La bonne réponse architecturale est que les services doivent être résilients 
 ils doivent gérer les erreurs temporaires et attendre que leurs dépendances soient prêtes, 
 plutôt que de compter sur l’ordre de lancement d’un orchestrateur.
 
+# Étape 4
+![img.png](img.png)
+![img_2.png](img_2.png) (transition v1 -> v2)
+
+a aucun moment, la v3 apparait dans les requetes lancée, car ko
+
+Question 4.1 :
+avec order : stop-first et replicas : 1. Le service est momentanement indisponible pendant le déploiement de la nouvelle version.
+
+# Étape 5
+![img_3.png](img_3.png)
+![img_4.png](img_4.png)
+
+Les tâches reviennent-elles d'elles-mêmes ? Pourquoi ?
+Non, les tâches ne reviennent pas d'elles-mêmes même si le noeud est de nouveau actif. 
+
+Question 5.1 — Le worker est-il idempotent si un vote est rejoué après un drain ? Justifiez à partir du code de app/worker/worker.js.
+Oui, le worker est idempotent. Le code de app/worker/worker.js vérifie si le vote a déjà été comptabilisé avant de l'ajouter à la base de données. Si le vote est rejoué après un drain, il ne sera pas comptabilisé une deuxième fois, ce qui garantit que le résultat final reste correct.
+
+
+Question 5.2 — Que se passe-t-il si vous videz le nœud db=true ? Qu'est-ce que cela dit des limites de Swarm pour les services stateful ?
+Dans notre configuration actuelle, en vidant le nœud db=true, le service de base de données Postgres ne sera pas déplacé vers un autre noeud car il n'y a pas d'autre noeud avec le label db=true.
