@@ -8,7 +8,7 @@ services:
     ports:
       - "8080:80"
     networks:
-      - quickpoll
+      - frontend
     depends_on:
       - api
     deploy:
@@ -26,7 +26,8 @@ services:
       DB_PASSWORD: SuperSecret2026!
       REDIS_URL: redis://redis:6379
     networks:
-      - quickpoll
+      - backend
+      - frontend
     depends_on:
       - postgres
       - redis
@@ -45,19 +46,19 @@ services:
       DB_PASSWORD: SuperSecret2026!
       REDIS_URL: redis://redis:6379
     networks:
-      - quickpoll
+      - backend
     depends_on:
       - postgres
       - redis
     deploy:
       replicas: 1
       restart_policy:
-        condition: none
+        condition: on-failure
 
   redis:
     image: redis:7-alpine
     networks:
-      - quickpoll
+      - backend
     deploy:
       replicas: 1
       placement:
@@ -77,7 +78,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
-      - quickpoll
+      - backend
     deploy:
       replicas: 1
       placement:
@@ -87,7 +88,11 @@ services:
         condition: none
 
 networks:
-  quickpoll:
+  frontend:
+    driver: overlay
+  backend:
+    driver: overlay
+    internal: true
 
 volumes:
   pgdata:

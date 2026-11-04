@@ -16,6 +16,7 @@ local > docker cp . manager:/quickpoll-tp
 Commandes utiles pour cette étape :
 manager > docker service log <service> 
 manager > docker stack 
+manager > docker stack deploy -c stack.yml quickpoll
 
 ## Base de donnée non fixe
 ![img.png](img/2_error1_avant.png)
@@ -43,7 +44,9 @@ J'ai mis la bdd sur le worker avec le label db=true.
 J'ai ajouté un retry_policy sur le service api afin qu'il ressaye de se lancer si la bdd n'est pas encore disponible.
 
 ## Application non disponible sur le web
+![img.png](img/2_solution4.png)
 
-
+FINALLY
+![img.png](img/2_FIN.png)
 
 
