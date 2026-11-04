@@ -49,4 +49,10 @@ J'ai ajouté un retry_policy sur le service api afin qu'il ressaye de se lancer 
 FINALLY
 ![img.png](img/2_FIN.png)
 
+# Étape 3
+Pour que l’API fonctionne quand la base se lance après, on la rend tolérante aux dépendances indisponibles : 
+on ajoute un retry avec backoff exponentiel au démarrage, un healthcheck et une politique de redémarrage. 
+La bonne réponse architecturale est que les services doivent être résilients par conception : 
+ils doivent gérer les erreurs temporaires et attendre que leurs dépendances soient prêtes, 
+plutôt que de compter sur l’ordre de lancement d’un orchestrateur.
 
