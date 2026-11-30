@@ -1,0 +1,36 @@
+services:
+  tp5-manager :
+    image: docker:dind
+    container_name: tp5-manager
+    privileged: true
+    hostname: manager
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    ports:
+      - "5000:5000"
+      - "8080:8080"
+    networks:
+      - swarn-net
+
+  tp5-worker1:
+    image: docker:dind
+    container_name: tp5-worker1
+    hostname: worker1
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    networks:
+      - swarn-net
+
+  tp5-worker2:
+    image: docker:dind
+    container_name: tp5-worker2
+    hostname: worker2
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    networks:
+      - swarn-net
+
+networks:
+  swarn-net:
